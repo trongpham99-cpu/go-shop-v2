@@ -49,10 +49,10 @@ jobs:
       - name: Copy binary + dist lên VPS
         uses: appleboy/scp-action@v0.1.7
         with:
-          host: ${{ secrets.VPS_HOST }}
-          port: ${{ secrets.VPS_PORT }}
-          username: ${{ secrets.VPS_USER }}
-          password: ${{ secrets.VPS_PASSWORD }}
+          host: 43.240.116.219
+          port: 24700
+          username: root
+          password: V5P%XLAiF>FStzxt*^O=
           source: "backend/server,frontend/dist"
           target: /tmp/goshop-deploy
 
@@ -60,10 +60,10 @@ jobs:
       - name: Restart service
         uses: appleboy/ssh-action@v1.0.3
         with:
-          host: ${{ secrets.VPS_HOST }}
-          port: ${{ secrets.VPS_PORT }}
-          username: ${{ secrets.VPS_USER }}
-          password: ${{ secrets.VPS_PASSWORD }}
+          host: 43.240.116.219
+          port: 24700
+          username: root
+          password: V5P%XLAiF>FStzxt*^O=
           script: |
             set -e
             # Binary: dùng mv (atomic) để tránh lỗi "text file busy" khi app đang chạy
